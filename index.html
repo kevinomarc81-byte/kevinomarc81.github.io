@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda en Línea</title>
+
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f7f9}
+section{display:none;padding:20px}
+
+/* Bienvenida */
+#bienvenida{
+  height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,#e8f6ef,#d0e8ff);
+  text-align:center;
+}
+#bienvenida h1{font-size:30px;margin-bottom:10px}
+#bienvenida button{
+  padding:12px 22px;border:none;border-radius:8px;background:#2e7d32;color:#fff;
+  font-size:17px;cursor:pointer;font-weight:bold;
+}
+
+/* Productos */
+#productos h1{text-align:center;margin-bottom:8px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px
+}
+.card{
+  background:#fff;padding:12px;border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+.card h3{margin:0}
+.card button{
+  margin-top:6px;width:100%;padding:8px;border:none;border-radius:8px;background:#1565c0;color:#fff;cursor:pointer;
+}
+
+.form{
+  background:#fff;padding:12px;border-radius:10px;margin-top:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1)
+}
+input{
+  width:100%;padding:8px;margin:6px 0;border:1px solid #bbb;border-radius:6px;
+}
+.info-btn{
+  margin:20px auto;display:block;width:240px;text-align:center;padding:12px;border-radius:10px;
+  background:#00897b;color:#fff;font-weight:bold;text-decoration:none;cursor:pointer
+}
+
+/* Info */
+#info h1{text-align:center}
+.card-info{
+  background:#fff;padding:15px;border-radius:10px;margin-bottom:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+button{
+  cursor:pointer
+}
+</style>
+</head>
+<body>
+
+<!-- SECCIÓN 1 – BIENVENIDA -->
+<section id="bienvenida" style="display:block;">
+  <h1>Bienvenido a tu tienda en línea</h1>
+  <p>Presiona acceder para ver los productos</p>
+  <button onclick="mostrar('productos')">Acceder</button>
+</section>
+
+<!-- SECCIÓN 2 – PRODUCTOS -->
+<section id="productos">
+  <h1>Productos disponibles</h1>
+
+  <div class="grid" id="contenedorProductos"></div>
+
+  <button class="info-btn" onclick="mostrar('info')">Información</button>
+
+  <div class="form">
+    <h2>Datos del comprador</h2>
+    <input id="nombre" placeholder="Nombre completo">
+    <input id="telefono" placeholder="Teléfono">
+    <input id="direccion" placeholder="Dirección">
+
+    <button onclick="guardarDatos()">Guardar Datos</button>
+    <button style="background:#b71c1c;color:white;margin-left:6px" onclick="vaciarCarrito()">Vaciar Carrito</button>
+  </div>
+</section>
+
+<!-- SECCIÓN 3 – INFORMACIÓN -->
+<section id="info">
+  <h1>Información del Pedido</h1>
+
+  <div class="card-info">
+    <h2>Cliente</h2>
+    <p><strong>Nombre:</strong> <span id="iNombre">-</span></p>
+    <p><strong>Teléfono:</strong> <span id="iTelefono">-</span></p>
+    <p><strong>Dirección:</strong> <span id="iDireccion">-</span></p>
+  </div>
+
+  <div class="card-info">
+    <h2>Productos seleccionados</h2>
+    <ul id="iLista"></ul>
+    <p><strong>Total:</strong> <span id="iTotal">$0</span></p>
+  </div>
+
+  <button onclick="mostrar('productos')" style="padding:10px 20px;background:#1565c0;color:#fff;border:none;border-radius:8px">Regresar</button>
+</section>
+
+<script>
+/* FUNCIÓN PARA CAMBIAR DE PÁGINA */
+function mostrar(pagina){
+  document.getElementById("bienvenida").style.display = "none";
+  document.getElementById("productos").style.display = "none";
+  document.getElementById("info").style.display = "none";
+
+  document.getElementById(pagina).style.display = "block";
+
+  if(pagina === "info"){ cargarInfo(); }
+}
+
+/* LISTA DE 50 PRODUCTOS */
+var productos = [
+  "Arroz 1kg","Frijol 1kg","Azúcar 1kg","Sal 1kg","Aceite 1L","Harina 1kg","Spaghetti",
+  "Coditos","Salsa de Tomate","Atún","Leche 1L","Huevos docena","Pan de caja",
+  "Mantequilla","Queso","Yogurt","Refresco 2L","Agua 1.5L","Jugo 1L","Cereal",
+  "Galletas","Chocolate","Papas fritas","Takis","Café","Té","Mayonesa","Catsup",
+  "Mostaza","Sardinas","Tortillas","Jamón","Salchicha","Avena","Gelatina","Sopa",
+  "Puré tomate","Vinagre","Detergente","Cloro","Fabuloso","Jabón","Shampoo",
+  "Pasta dental","Papel higiénico","Servitoallas","Bolsas basura","Huevos 1/2 docena"
+];
+
+var precios = [
+  22,24,20,12,48,18,16,16,22,28,26,54,28,
+  45,60,15,34,18,26,55,22,14,18,26,85,28,38,30,
+  18,16,18,48,36,34,8,9,16,22,38,16,28,12,55,
+  30,45,18,35,28
+];
+
+var carrito = [];
+
+/* MOSTRAR PRODUCTOS */
+var cont = document.getElementById("contenedorProductos");
+for(let i=0;i<50;i++){
+  let c = document.createElement("div");
+  c.className="card";
+  c.innerHTML = `
+    <h3>${productos[i]}</h3>
+    <p><strong>$${precios[i]}</strong></p>
+    <button onclick="agregar(${i})">Agregar</button>
+  `;
+  cont.appendChild(c);
+}
+
+function agregar(i){
+  carrito.push({nombre:productos[i],precio:precios[i]});
+  alert(productos[i]+" agregado al carrito");
+}
+
+/* GUARDAR DATOS */
+function guardarDatos(){
+  localStorage.setItem("cliente", JSON.stringify({
+    nombre: document.getElementById("nombre").value,
+    telefono: document.getElementById("telefono").value,
+    direccion: document.getElementById("direccion").value
+  }));
+  alert("Datos guardados");
+}
+
+/* VACIAR CARRITO */
+function vaciarCarrito(){
+  carrito = [];
+  alert("Carrito vaciado");
+}
+
+/* CARGAR INFORMACIÓN */
+function cargarInfo(){
+  let datos = JSON.parse(localStorage.getItem("cliente")) || {};
+
+  document.getElementById("iNombre").innerText = datos.nombre || "-";
+  document.getElementById("iTelefono").innerText = datos.telefono || "-";
+  document.getElementById("iDireccion").innerText = datos.direccion || "-";
+
+  let lista = document.getElementById("iLista");
+  lista.innerHTML = "";
+
+  let total = 0;
+  carrito.forEach(p=>{
+    let li=document.createElement("li");
+    li.innerText = p.nombre+" - $"+p.precio;
+    lista.appendChild(li);
+    total+=p.precio;
+  });
+
+  document.getElementById("iTotal").innerText = "$"+total;
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
